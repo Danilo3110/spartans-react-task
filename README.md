@@ -1,68 +1,63 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# GitHub Users Browser (Spartans React Task)
 
-## Available Scripts
+A React and Redux-Saga app that lists GitHub users, searches for a user by username and shows a selected user's public repositories using the GitHub REST API. Built in October 2020 as a React.js task.
 
-In the project directory, you can run:
+![React](https://img.shields.io/badge/React-16.13-61DAFB?logo=react&logoColor=white)
+![Redux](https://img.shields.io/badge/Redux-4-764ABC?logo=redux&logoColor=white)
+![Redux-Saga](https://img.shields.io/badge/Redux--Saga-1.1-999999?logo=reduxsaga&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-4.5-7952B3?logo=bootstrap&logoColor=white)
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Home page that loads the first 20 GitHub users.
+- Search by exact username (button or Enter key) and a reset button.
+- User cards with avatar; clicking a card opens that user's repositories (up to 10).
+- Repository cards with name, description, license, clone URL, stars, watchers, forks and creation date.
+- Loading spinner, API error messages (status code and message) and a 404 page.
+- Lazy-loaded routes with `React.lazy` and `Suspense`.
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+## Tech stack
 
-### `npm test`
+| Area | Technologies |
+| --- | --- |
+| UI | React 16.13 (Create React App 3.4), Reactstrap 8, Bootstrap 4.5, animate.css 4, react-icons, CSS Modules |
+| State | Redux 4, React Redux 7, Redux-Saga 1.1 |
+| Routing and data | React Router 5, Axios (GitHub REST API v3) |
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting started
 
-### `npm run build`
+Prerequisites: Node.js with npm.
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/Danilo3110/spartans-react-task.git
+cd spartans-react-task
+npm install
+npm start       # development server on http://localhost:3000 (PORT is set in .env)
+```
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+Production build:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+The app calls the GitHub API without authentication, so GitHub's rate limit for unauthenticated requests applies.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Project structure
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```text
+src/
+  api/          Axios wrapper for https://api.github.com
+  components/   Loading, Page404, RepoCard, Search, UserCard, Functions (date formatting, error handling)
+  containers/   DefaultLayout (search and user list), UsersContainer, ReposContainer
+  store/        Redux actions, reducers and sagas
+  App.js        Routes: /, /repos, /404
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Background
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Built in October 2020 as a React.js task. Kept as a record of earlier work and not actively maintained.
 
-## Learn More
+## License
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+No license has been specified; all rights reserved by the author.
